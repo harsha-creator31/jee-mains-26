@@ -1,0 +1,16 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>JEEVERSE AI</title>
+    <meta name="description" content="Your entire JEE journey. One intelligent platform." />
+    <script>
+      // apply stored theme before first paint (avoids a flash); theme is a non-sensitive preference
+      try { var t = localStorage.getItem('jv-theme') || 'system';
+        var dark = t === 'dark' || (t === 'system' && matchMedia('(prefers-color-scheme: dark)').matches);
+        document.documentElement.dataset.theme = dark ? 'dark' : 'light'; } catch (e) {}
+    </script>
+  </head>
+  <body><div id="root"></div><script type="module" src="/src/main.tsx"></script></body>
+</html>

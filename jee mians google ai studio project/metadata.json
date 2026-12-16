@@ -1,0 +1,8 @@
+{
+  "name": "JEEVERSE AI",
+  "description": "Your entire JEE journey on one intelligent platform — official JEE Main 2027 Paper 1 syllabus mastery, curated resources, AI STEM tutor, adaptive practice quizzes, and role-based portals.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}
