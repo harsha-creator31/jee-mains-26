@@ -1,0 +1,1104 @@
+{
+  "users": [
+    {
+      "id": "usr-student-1",
+      "name": "Aarav Sharma",
+      "email": "aarav.jee2027@jeeverse.edu",
+      "role": "student",
+      "targetExam": "JEE Main 2027 Session 1",
+      "targetScore": 245,
+      "dailyHours": 7,
+      "createdAt": "2026-10-12"
+    },
+    {
+      "id": "usr-teacher-1",
+      "name": "Prof. R. Narayanan",
+      "email": "narayanan.phy@jeeverse.edu",
+      "role": "admin",
+      "createdAt": "2026-10-05"
+    },
+    {
+      "id": "usr-teacher-2",
+      "name": "Dr. Meera Iyer",
+      "email": "meera.chem@jeeverse.edu",
+      "role": "teacher",
+      "teacherStatus": "rejected",
+      "createdAt": "2026-12-14"
+    },
+    {
+      "id": "usr-admin-1",
+      "name": "Harsha Damireddy",
+      "email": "admin@jeeverse.edu",
+      "role": "admin",
+      "createdAt": "2026-10-01"
+    }
+  ],
+  "syllabus": [
+    {
+      "id": "phy-u1",
+      "subject": "Physics",
+      "classLevel": "Class 11",
+      "unitNumber": 1,
+      "title": "Units, Dimensions & Error Analysis",
+      "weightage": "Scoring",
+      "topics": [
+        {
+          "id": "phy-t1",
+          "unitId": "phy-u1",
+          "title": "SI Units & Dimensional Formulae",
+          "keyConcept": "Homogeneity of dimensions and deriving physical relations",
+          "estimatedHours": 2
+        },
+        {
+          "id": "phy-t2",
+          "unitId": "phy-u1",
+          "title": "Significant Figures & Error Propagation",
+          "keyConcept": "Relative, percentage, and combination of experimental errors",
+          "estimatedHours": 2
+        },
+        {
+          "id": "phy-t3",
+          "unitId": "phy-u1",
+          "title": "Vernier Callipers & Screw Gauge",
+          "keyConcept": "Least count and zero error calculations",
+          "estimatedHours": 2
+        }
+      ]
+    },
+    {
+      "id": "phy-u2",
+      "subject": "Physics",
+      "classLevel": "Class 11",
+      "unitNumber": 2,
+      "title": "Kinematics",
+      "weightage": "Core",
+      "topics": [
+        {
+          "id": "phy-t4",
+          "unitId": "phy-u2",
+          "title": "Motion in a Straight Line & Calculus Graphs",
+          "keyConcept": "Instantaneous velocity/acceleration from x-t and v-t slopes",
+          "estimatedHours": 3
+        },
+        {
+          "id": "phy-t5",
+          "unitId": "phy-u2",
+          "title": "Projectile & Inclined Plane Motion",
+          "keyConcept": "Range, trajectory equation, and time of flight decomposition",
+          "estimatedHours": 3
+        },
+        {
+          "id": "phy-t6",
+          "unitId": "phy-u2",
+          "title": "Relative Velocity & River-Boat Problems",
+          "keyConcept": "Vector subtraction and shortest-path vs shortest-time crossings",
+          "estimatedHours": 3
+        }
+      ]
+    },
+    {
+      "id": "phy-u3",
+      "subject": "Physics",
+      "classLevel": "Class 11",
+      "unitNumber": 3,
+      "title": "Laws of Motion & Friction",
+      "weightage": "High Yield",
+      "topics": [
+        {
+          "id": "phy-t7",
+          "unitId": "phy-u3",
+          "title": "Newton Laws & Free Body Diagrams",
+          "keyConcept": "Constraint relations, pulley systems, and pseudo forces in non-inertial frames",
+          "estimatedHours": 4
+        },
+        {
+          "id": "phy-t8",
+          "unitId": "phy-u3",
+          "title": "Static & Kinetic Friction",
+          "keyConcept": "Angle of repose and two-block sliding thresholds",
+          "estimatedHours": 3
+        },
+        {
+          "id": "phy-t9",
+          "unitId": "phy-u3",
+          "title": "Dynamics of Circular Motion",
+          "keyConcept": "Centripetal force, banked roads, and conical pendulum",
+          "estimatedHours": 3
+        }
+      ]
+    },
+    {
+      "id": "phy-u4",
+      "subject": "Physics",
+      "classLevel": "Class 11",
+      "unitNumber": 4,
+      "title": "Work, Energy & Rotational Motion",
+      "weightage": "High Yield",
+      "topics": [
+        {
+          "id": "phy-t10",
+          "unitId": "phy-u4",
+          "title": "Work-Energy Theorem & Conservative Forces",
+          "keyConcept": "Potential energy curves and vertical circular motion criteria",
+          "estimatedHours": 4
+        },
+        {
+          "id": "phy-t11",
+          "unitId": "phy-u4",
+          "title": "Centre of Mass & Elastic Collisions",
+          "keyConcept": "Coefficient of restitution and impulse-momentum theorem",
+          "estimatedHours": 4
+        },
+        {
+          "id": "phy-t12",
+          "unitId": "phy-u4",
+          "title": "Moment of Inertia & Rolling Motion",
+          "keyConcept": "Parallel/perpendicular axis theorems and conservation of angular momentum",
+          "estimatedHours": 5
+        }
+      ]
+    },
+    {
+      "id": "phy-u5",
+      "subject": "Physics",
+      "classLevel": "Class 11",
+      "unitNumber": 5,
+      "title": "Gravitation & Properties of Matter",
+      "weightage": "Core",
+      "topics": [
+        {
+          "id": "phy-t13",
+          "unitId": "phy-u5",
+          "title": "Gravitational Potential & Orbital Velocity",
+          "keyConcept": "Kepler laws, escape speed, and satellite binding energy",
+          "estimatedHours": 3
+        },
+        {
+          "id": "phy-t14",
+          "unitId": "phy-u5",
+          "title": "Fluid Mechanics & Bernoulli Principle",
+          "keyConcept": "Pascal law, Archimedes buoyancy, and Torricelli efflux",
+          "estimatedHours": 4
+        },
+        {
+          "id": "phy-t15",
+          "unitId": "phy-u5",
+          "title": "Surface Tension & Viscosity",
+          "keyConcept": "Excess pressure in drops/bubbles and Stokes terminal velocity",
+          "estimatedHours": 3
+        }
+      ]
+    },
+    {
+      "id": "phy-u6",
+      "subject": "Physics",
+      "classLevel": "Class 11",
+      "unitNumber": 6,
+      "title": "Thermodynamics, KTG & Oscillations",
+      "weightage": "High Yield",
+      "topics": [
+        {
+          "id": "phy-t16",
+          "unitId": "phy-u6",
+          "title": "First & Second Laws of Thermodynamics",
+          "keyConcept": "Isothermal, adiabatic, polytropic processes and Carnot efficiency",
+          "estimatedHours": 4
+        },
+        {
+          "id": "phy-t17",
+          "unitId": "phy-u6",
+          "title": "Kinetic Theory of Gases",
+          "keyConcept": "Degrees of freedom, RMS speed, and specific heat ratios",
+          "estimatedHours": 3
+        },
+        {
+          "id": "phy-t18",
+          "unitId": "phy-u6",
+          "title": "Simple Harmonic Motion & Standing Waves",
+          "keyConcept": "Spring-block systems, Doppler effect, and organ pipes",
+          "estimatedHours": 4
+        }
+      ]
+    },
+    {
+      "id": "phy-u7",
+      "subject": "Physics",
+      "classLevel": "Class 12",
+      "unitNumber": 7,
+      "title": "Electrostatics & Capacitance",
+      "weightage": "High Yield",
+      "topics": [
+        {
+          "id": "phy-t19",
+          "unitId": "phy-u7",
+          "title": "Gauss Law & Electric Field Distributions",
+          "keyConcept": "Flux through symmetric shells, cylinders, and dipoles",
+          "estimatedHours": 4
+        },
+        {
+          "id": "phy-t20",
+          "unitId": "phy-u7",
+          "title": "Electrostatic Potential & Conductors",
+          "keyConcept": "Equipotential surfaces and charge redistribution on connected spheres",
+          "estimatedHours": 4
+        },
+        {
+          "id": "phy-t21",
+          "unitId": "phy-u7",
+          "title": "Parallel Plate Capacitors & Dielectrics",
+          "keyConcept": "RC circuits, energy density, and dielectric insertion with/without battery",
+          "estimatedHours": 4
+        }
+      ]
+    },
+    {
+      "id": "phy-u8",
+      "subject": "Physics",
+      "classLevel": "Class 12",
+      "unitNumber": 8,
+      "title": "Current Electricity & Magnetism",
+      "weightage": "High Yield",
+      "topics": [
+        {
+          "id": "phy-t22",
+          "unitId": "phy-u8",
+          "title": "Kirchhoff Rules & Measuring Instruments",
+          "keyConcept": "Wheatstone bridge, meter bridge, and galvanometer conversion",
+          "estimatedHours": 4
+        },
+        {
+          "id": "phy-t23",
+          "unitId": "phy-u8",
+          "title": "Biot-Savart Law & Ampere Circuital Law",
+          "keyConcept": "Magnetic field of arcs, solenoids, and force on current-carrying wires",
+          "estimatedHours": 4
+        },
+        {
+          "id": "phy-t24",
+          "unitId": "phy-u8",
+          "title": "Electromagnetic Induction & AC Circuits",
+          "keyConcept": "Faraday law, motional EMF, LR growth/decay, and LCR resonance",
+          "estimatedHours": 5
+        }
+      ]
+    },
+    {
+      "id": "phy-u9",
+      "subject": "Physics",
+      "classLevel": "Class 12",
+      "unitNumber": 9,
+      "title": "Ray & Wave Optics",
+      "weightage": "High Yield",
+      "topics": [
+        {
+          "id": "phy-t25",
+          "unitId": "phy-u9",
+          "title": "Refraction, Prisms & Optical Instruments",
+          "keyConcept": "Snell law, TIR, lens maker formula, and minimum deviation",
+          "estimatedHours": 4
+        },
+        {
+          "id": "phy-t26",
+          "unitId": "phy-u9",
+          "title": "Young Double Slit Interference",
+          "keyConcept": "Path difference, fringe shift with slab, and intensity distribution",
+          "estimatedHours": 3
+        },
+        {
+          "id": "phy-t27",
+          "unitId": "phy-u9",
+          "title": "Diffraction & Polarization",
+          "keyConcept": "Single slit minima and Brewster / Malus laws",
+          "estimatedHours": 2
+        }
+      ]
+    },
+    {
+      "id": "phy-u10",
+      "subject": "Physics",
+      "classLevel": "Class 12",
+      "unitNumber": 10,
+      "title": "Modern Physics & Semiconductors",
+      "weightage": "Scoring",
+      "topics": [
+        {
+          "id": "phy-t28",
+          "unitId": "phy-u10",
+          "title": "Photoelectric Effect & de Broglie Wavelength",
+          "keyConcept": "Einstein equation, stopping potential, and matter waves",
+          "estimatedHours": 3
+        },
+        {
+          "id": "phy-t29",
+          "unitId": "phy-u10",
+          "title": "Bohr Atomic Model & Nuclear Binding",
+          "keyConcept": "Hydrogen spectral series, Q-value, and radioactive decay law",
+          "estimatedHours": 4
+        },
+        {
+          "id": "phy-t30",
+          "unitId": "phy-u10",
+          "title": "Semiconductor Diodes & Logic Gates",
+          "keyConcept": "Zener voltage regulator, rectifiers, and truth table reductions",
+          "estimatedHours": 3
+        }
+      ]
+    },
+    {
+      "id": "chem-u1",
+      "subject": "Chemistry",
+      "classLevel": "Class 11",
+      "unitNumber": 1,
+      "title": "Mole Concept & Atomic Structure",
+      "weightage": "Core",
+      "topics": [
+        {
+          "id": "chem-t1",
+          "unitId": "chem-u1",
+          "title": "Stoichiometry & Concentration Terms",
+          "keyConcept": "Limiting reagent, molarity, molality, and empirical formulae",
+          "estimatedHours": 3
+        },
+        {
+          "id": "chem-t2",
+          "unitId": "chem-u1",
+          "title": "Quantum Numbers & Orbital Shapes",
+          "keyConcept": "Pauli exclusion, Hund rule, radial nodes, and electronic configurations",
+          "estimatedHours": 3
+        },
+        {
+          "id": "chem-t3",
+          "unitId": "chem-u1",
+          "title": "Bohr Spectrum & Heisenberg Uncertainty",
+          "keyConcept": "Rydberg transitions and de Broglie quantized orbits",
+          "estimatedHours": 2
+        }
+      ]
+    },
+    {
+      "id": "chem-u2",
+      "subject": "Chemistry",
+      "classLevel": "Class 11",
+      "unitNumber": 2,
+      "title": "Chemical Bonding & Periodicity",
+      "weightage": "High Yield",
+      "topics": [
+        {
+          "id": "chem-t4",
+          "unitId": "chem-u2",
+          "title": "Periodic Trends: IE, EA & Electronegativity",
+          "keyConcept": "Anomalous second-period trends and effective nuclear charge",
+          "estimatedHours": 2
+        },
+        {
+          "id": "chem-t5",
+          "unitId": "chem-u2",
+          "title": "VSEPR Theory & Hybridization",
+          "keyConcept": "Molecular geometry, lone pair repulsion, and dipole moments",
+          "estimatedHours": 4
+        },
+        {
+          "id": "chem-t6",
+          "unitId": "chem-u2",
+          "title": "Molecular Orbital Theory (MOT)",
+          "keyConcept": "Bond order, paramagnetism of O2/B2, and HOMO-LUMO gaps",
+          "estimatedHours": 3
+        }
+      ]
+    },
+    {
+      "id": "chem-u3",
+      "subject": "Chemistry",
+      "classLevel": "Class 11",
+      "unitNumber": 3,
+      "title": "Chemical Thermodynamics & Equilibrium",
+      "weightage": "High Yield",
+      "topics": [
+        {
+          "id": "chem-t7",
+          "unitId": "chem-u3",
+          "title": "Enthalpy, Entropy & Gibbs Free Energy",
+          "keyConcept": "Hess law, bond enthalpies, and spontaneity criteria",
+          "estimatedHours": 4
+        },
+        {
+          "id": "chem-t8",
+          "unitId": "chem-u3",
+          "title": "Kp, Kc & Le Chatelier Principle",
+          "keyConcept": "Reaction quotient shifts with pressure, temperature, and inert gas",
+          "estimatedHours": 3
+        },
+        {
+          "id": "chem-t9",
+          "unitId": "chem-u3",
+          "title": "Ionic Equilibrium, Buffers & Solubility Product",
+          "keyConcept": "Henderson-Hasselbalch pH, salt hydrolysis, and common ion effect",
+          "estimatedHours": 5
+        }
+      ]
+    },
+    {
+      "id": "chem-u4",
+      "subject": "Chemistry",
+      "classLevel": "Class 12",
+      "unitNumber": 4,
+      "title": "Solutions, Electrochemistry & Kinetics",
+      "weightage": "High Yield",
+      "topics": [
+        {
+          "id": "chem-t10",
+          "unitId": "chem-u4",
+          "title": "Raoult Law & Colligative Properties",
+          "keyConcept": "van t Hoff factor, elevation in boiling point, and osmotic pressure",
+          "estimatedHours": 3
+        },
+        {
+          "id": "chem-t11",
+          "unitId": "chem-u4",
+          "title": "Nernst Equation & Conductance",
+          "keyConcept": "Cell EMF, Kohlrausch law, and Faraday laws of electrolysis",
+          "estimatedHours": 4
+        },
+        {
+          "id": "chem-t12",
+          "unitId": "chem-u4",
+          "title": "Order of Reaction & Arrhenius Equation",
+          "keyConcept": "First-order half-life, activation energy, and collision theory",
+          "estimatedHours": 3
+        }
+      ]
+    },
+    {
+      "id": "chem-u5",
+      "subject": "Chemistry",
+      "classLevel": "Class 12",
+      "unitNumber": 5,
+      "title": "p-Block, d/f-Block & Coordination Compounds",
+      "weightage": "High Yield",
+      "topics": [
+        {
+          "id": "chem-t13",
+          "unitId": "chem-u5",
+          "title": "p-Block Oxoacids & Trends",
+          "keyConcept": "Group 13-18 oxidation states, inert pair effect, and structures",
+          "estimatedHours": 4
+        },
+        {
+          "id": "chem-t14",
+          "unitId": "chem-u5",
+          "title": "Transition Metals, KMnO4 & K2Cr2O7",
+          "keyConcept": "Lanthanoid contraction, magnetic moment, and redox reactions",
+          "estimatedHours": 3
+        },
+        {
+          "id": "chem-t15",
+          "unitId": "chem-u5",
+          "title": "Crystal Field Theory & Isomerism",
+          "keyConcept": "Spectrochemical series, CFSE, and optical/geometrical isomers",
+          "estimatedHours": 4
+        }
+      ]
+    },
+    {
+      "id": "chem-u6",
+      "subject": "Chemistry",
+      "classLevel": "Class 11",
+      "unitNumber": 6,
+      "title": "General Organic Chemistry & Hydrocarbons",
+      "weightage": "High Yield",
+      "topics": [
+        {
+          "id": "chem-t16",
+          "unitId": "chem-u6",
+          "title": "Inductive, Resonance & Hyperconjugation",
+          "keyConcept": "Carbocation/carbanion stability and acidity/basicity comparisons",
+          "estimatedHours": 4
+        },
+        {
+          "id": "chem-t17",
+          "unitId": "chem-u6",
+          "title": "Stereochemistry: Geometrical & Optical Isomerism",
+          "keyConcept": "R/S configuration, meso compounds, and enantiomeric pairs",
+          "estimatedHours": 4
+        },
+        {
+          "id": "chem-t18",
+          "unitId": "chem-u6",
+          "title": "Alkanes, Alkenes, Alkynes & Aromaticity",
+          "keyConcept": "Markovnikov addition, ozonolysis, and Huckel 4n+2 rule",
+          "estimatedHours": 4
+        }
+      ]
+    },
+    {
+      "id": "chem-u7",
+      "subject": "Chemistry",
+      "classLevel": "Class 12",
+      "unitNumber": 7,
+      "title": "Oxygen & Nitrogen Functional Groups",
+      "weightage": "High Yield",
+      "topics": [
+        {
+          "id": "chem-t19",
+          "unitId": "chem-u7",
+          "title": "SN1, SN2, E1 & E2 Mechanisms",
+          "keyConcept": "Substrate structure, solvent effects, and stereochemical inversion",
+          "estimatedHours": 4
+        },
+        {
+          "id": "chem-t20",
+          "unitId": "chem-u7",
+          "title": "Aldehydes, Ketones & Named Reactions",
+          "keyConcept": "Aldol condensation, Cannizzaro, Clemmensen, and Wolff-Kishner",
+          "estimatedHours": 5
+        },
+        {
+          "id": "chem-t21",
+          "unitId": "chem-u7",
+          "title": "Amines, Diazonium Salts & Biomolecules",
+          "keyConcept": "Gabriel phthalimide, Hinsberg test, carbohydrates, and amino acids",
+          "estimatedHours": 4
+        }
+      ]
+    },
+    {
+      "id": "math-u1",
+      "subject": "Mathematics",
+      "classLevel": "Class 11",
+      "unitNumber": 1,
+      "title": "Sets, Relations, Quadratics & Complex Numbers",
+      "weightage": "Core",
+      "topics": [
+        {
+          "id": "math-t1",
+          "unitId": "math-u1",
+          "title": "Equivalence Relations & Function Domain/Range",
+          "keyConcept": "Injective/surjective counts and functional equations",
+          "estimatedHours": 4
+        },
+        {
+          "id": "math-t2",
+          "unitId": "math-u1",
+          "title": "Quadratic Equations & Location of Roots",
+          "keyConcept": "Discriminant analysis and symmetric functions of roots",
+          "estimatedHours": 3
+        },
+        {
+          "id": "math-t3",
+          "unitId": "math-u1",
+          "title": "Argand Plane, Modulus & Cube Roots of Unity",
+          "keyConcept": "Triangle inequality, rotation theorem, and De Moivre forms",
+          "estimatedHours": 4
+        }
+      ]
+    },
+    {
+      "id": "math-u2",
+      "subject": "Mathematics",
+      "classLevel": "Class 11",
+      "unitNumber": 2,
+      "title": "Permutations, Binomial & Sequences",
+      "weightage": "High Yield",
+      "topics": [
+        {
+          "id": "math-t4",
+          "unitId": "math-u2",
+          "title": "Permutations, Combinations & Derangements",
+          "keyConcept": "Multinomial distribution and identical object partitioning",
+          "estimatedHours": 4
+        },
+        {
+          "id": "math-t5",
+          "unitId": "math-u2",
+          "title": "Binomial Theorem & Remainder Problems",
+          "keyConcept": "General term, middle term, and binomial coefficient sums",
+          "estimatedHours": 3
+        },
+        {
+          "id": "math-t6",
+          "unitId": "math-u2",
+          "title": "AP, GP, AGP & Telescoping Series",
+          "keyConcept": "AM-GM inequality applications and method of differences",
+          "estimatedHours": 4
+        }
+      ]
+    },
+    {
+      "id": "math-u3",
+      "subject": "Mathematics",
+      "classLevel": "Class 12",
+      "unitNumber": 3,
+      "title": "Matrices, Determinants & Linear Systems",
+      "weightage": "Scoring",
+      "topics": [
+        {
+          "id": "math-t7",
+          "unitId": "math-u3",
+          "title": "Adjoint, Inverse & Matrix Polynomials",
+          "keyConcept": "Cayley-Hamilton theorem and orthogonal/idempotent properties",
+          "estimatedHours": 4
+        },
+        {
+          "id": "math-t8",
+          "unitId": "math-u3",
+          "title": "Cramer Rule & Consistency of Equations",
+          "keyConcept": "Unique, infinite, and no-solution conditions via determinants",
+          "estimatedHours": 3
+        }
+      ]
+    },
+    {
+      "id": "math-u4",
+      "subject": "Mathematics",
+      "classLevel": "Class 12",
+      "unitNumber": 4,
+      "title": "Differential Calculus & Applications",
+      "weightage": "High Yield",
+      "topics": [
+        {
+          "id": "math-t9",
+          "unitId": "math-u4",
+          "title": "Limits, Continuity & Differentiability",
+          "keyConcept": "Standard expansions, L Hopital rule, and corner-point checks",
+          "estimatedHours": 4
+        },
+        {
+          "id": "math-t10",
+          "unitId": "math-u4",
+          "title": "Monotonicity, Maxima & Minima",
+          "keyConcept": "Rolle / Lagrange MVT and first/second derivative tests",
+          "estimatedHours": 4
+        }
+      ]
+    },
+    {
+      "id": "math-u5",
+      "subject": "Mathematics",
+      "classLevel": "Class 12",
+      "unitNumber": 5,
+      "title": "Integral Calculus & Differential Equations",
+      "weightage": "High Yield",
+      "topics": [
+        {
+          "id": "math-t11",
+          "unitId": "math-u5",
+          "title": "Indefinite & Definite Integral Properties",
+          "keyConcept": "King property, Leibniz rule, and Walli reduction",
+          "estimatedHours": 5
+        },
+        {
+          "id": "math-t12",
+          "unitId": "math-u5",
+          "title": "Area Under Curves",
+          "keyConcept": "Symmetric slicing between parabolas, circles, and lines",
+          "estimatedHours": 3
+        },
+        {
+          "id": "math-t13",
+          "unitId": "math-u5",
+          "title": "First-Order Linear & Bernoulli Equations",
+          "keyConcept": "Integrating factor method and orthogonal trajectories",
+          "estimatedHours": 4
+        }
+      ]
+    },
+    {
+      "id": "math-u6",
+      "subject": "Mathematics",
+      "classLevel": "Class 11",
+      "unitNumber": 6,
+      "title": "Coordinate Geometry & Conic Sections",
+      "weightage": "High Yield",
+      "topics": [
+        {
+          "id": "math-t14",
+          "unitId": "math-u6",
+          "title": "Straight Lines & Family of Circles",
+          "keyConcept": "Angle bisectors, radical axis, and chord of contact",
+          "estimatedHours": 4
+        },
+        {
+          "id": "math-t15",
+          "unitId": "math-u6",
+          "title": "Parabola, Ellipse & Hyperbola",
+          "keyConcept": "Parametric tangents, focal chords, and eccentricity relations",
+          "estimatedHours": 5
+        }
+      ]
+    },
+    {
+      "id": "math-u7",
+      "subject": "Mathematics",
+      "classLevel": "Class 12",
+      "unitNumber": 7,
+      "title": "Vectors, 3D Geometry & Probability",
+      "weightage": "High Yield",
+      "topics": [
+        {
+          "id": "math-t16",
+          "unitId": "math-u7",
+          "title": "Scalar & Vector Triple Products",
+          "keyConcept": "Coplanarity, projection, and tetrahedron volume",
+          "estimatedHours": 4
+        },
+        {
+          "id": "math-t17",
+          "unitId": "math-u7",
+          "title": "Shortest Distance Between Skew Lines",
+          "keyConcept": "Foot of perpendicular, image of point, and line-plane angles",
+          "estimatedHours": 4
+        },
+        {
+          "id": "math-t18",
+          "unitId": "math-u7",
+          "title": "Bayes Theorem & Probability Distributions",
+          "keyConcept": "Conditional probability, variance, and binomial expectation",
+          "estimatedHours": 4
+        }
+      ]
+    }
+  ],
+  "resources": [
+    {
+      "id": "res-0",
+      "unitId": "phy-u1",
+      "subject": "Physics",
+      "title": "NCERT & JEE Dimensional Analysis and Vernier Error Notes",
+      "url": "https://ncert.nic.in/textbook.php?keph1=1-7",
+      "kind": "Concept Notes",
+      "description": "Official NCERT Class 11 Chapter 1 reference covering SI units, dimensional homogeneity, significant figures, and experimental error bounds.",
+      "submittedBy": "Prof. R. Narayanan",
+      "submittedById": "usr-teacher-1",
+      "status": "approved",
+      "createdAt": "2026-11-12"
+    },
+    {
+      "id": "res-1",
+      "unitId": "phy-u4",
+      "subject": "Physics",
+      "title": "MIT OCW 8.01: Rotational Dynamics & Torque",
+      "url": "https://ocw.mit.edu/courses/8-01sc-classical-mechanics-fall-2016/",
+      "kind": "Video Lecture",
+      "description": "Deep visual walkthrough of angular momentum conservation and rolling without slipping on inclined planes.",
+      "submittedBy": "Prof. R. Narayanan",
+      "submittedById": "usr-teacher-1",
+      "status": "approved",
+      "createdAt": "2026-11-18"
+    },
+    {
+      "id": "res-2",
+      "unitId": "phy-u7",
+      "subject": "Physics",
+      "title": "Gauss Law Symmetry Playbook & Capacitor Traps",
+      "url": "https://phet.colorado.edu/en/simulations/capacitor-lab-basics",
+      "kind": "Simulation",
+      "description": "Interactive dielectric insertion simulator showing potential, charge, and stored energy shifts.",
+      "submittedBy": "Prof. R. Narayanan",
+      "submittedById": "usr-teacher-1",
+      "status": "approved",
+      "createdAt": "2026-11-24"
+    },
+    {
+      "id": "res-3",
+      "unitId": "chem-u3",
+      "subject": "Chemistry",
+      "title": "Ionic Equilibrium Buffer & Titration Curve Sheet",
+      "url": "https://chem.libretexts.org/Bookshelves/Physical_and_Theoretical_Chemistry_Textbook_Maps",
+      "kind": "Concept Notes",
+      "description": "High-yield summary of Henderson-Hasselbalch approximations and polyprotic acid equivalence points.",
+      "submittedBy": "Dr. Meera Iyer",
+      "submittedById": "usr-teacher-2",
+      "status": "approved",
+      "createdAt": "2026-12-01"
+    },
+    {
+      "id": "res-4",
+      "unitId": "math-u5",
+      "subject": "Mathematics",
+      "title": "Definite Integration King Property & Leibniz Archive",
+      "url": "https://tutorial.math.lamar.edu/Classes/CalcII/DefiniteIntegrals.aspx",
+      "kind": "PYQ Archive",
+      "description": "Curated set of JEE Main 2021-2026 definite integral problems solved via symmetry and differentiation under the integral sign.",
+      "submittedBy": "Prof. R. Narayanan",
+      "submittedById": "usr-teacher-1",
+      "status": "approved",
+      "createdAt": "2026-12-04"
+    },
+    {
+      "id": "res-5",
+      "unitId": "chem-u6",
+      "subject": "Chemistry",
+      "title": "Aromaticity & Carbocation Rearrangement Atlas",
+      "url": "https://www.masterorganicchemistry.com/reaction-guide/",
+      "kind": "Concept Notes",
+      "description": "Visual comparison of resonance vs hyperconjugation stability orders for JEE Main organic questions.",
+      "submittedBy": "Dr. Meera Iyer",
+      "submittedById": "usr-teacher-2",
+      "status": "pending",
+      "createdAt": "2026-12-15"
+    },
+    {
+      "id": "res-6",
+      "unitId": "math-u7",
+      "subject": "Mathematics",
+      "title": "3D Skew Lines & Vector Triple Product Visualizer",
+      "url": "https://www.geogebra.org/3d",
+      "kind": "Simulation",
+      "description": "Interactive 3D coordinate geometry sandbox for verifying foot of perpendicular and shortest distance vectors.",
+      "submittedBy": "Prof. R. Narayanan",
+      "submittedById": "usr-teacher-1",
+      "status": "pending",
+      "createdAt": "2026-12-15"
+    }
+  ],
+  "masteryMap": {
+    "phy-t1": "not_started",
+    "phy-t4": "mastered",
+    "phy-t7": "in_progress",
+    "phy-t19": "in_progress",
+    "chem-t1": "mastered",
+    "chem-t4": "mastered",
+    "chem-t5": "in_progress",
+    "math-t1": "mastered",
+    "math-t4": "in_progress",
+    "math-t9": "in_progress",
+    "phy-t3": "mastered"
+  },
+  "progressByUser": {
+    "usr-student-1": {
+      "phy-t1": "not_started",
+      "phy-t4": "mastered",
+      "phy-t7": "in_progress",
+      "phy-t19": "in_progress",
+      "chem-t1": "mastered",
+      "chem-t4": "mastered",
+      "chem-t5": "in_progress",
+      "math-t1": "mastered",
+      "math-t4": "in_progress",
+      "math-t9": "in_progress",
+      "phy-t3": "mastered"
+    }
+  },
+  "chatHistoryByUser": {
+    "usr-student-1": [
+      {
+        "id": "msg-welcome",
+        "role": "assistant",
+        "text": "Welcome to JEEVERSE AI Tutor. Choose a Subject and Chapter Name above, then type or record any Physics, Chemistry, or Mathematics doubt.",
+        "timestamp": "18:29"
+      }
+    ]
+  },
+  "loginHistory": [
+    {
+      "id": "log-1797446700146-449",
+      "userId": "usr-admin-1",
+      "userName": "Harsha Damireddy",
+      "userEmail": "admin@jeeverse.edu",
+      "role": "admin",
+      "action": "switch",
+      "device": "macOS · Safari",
+      "timestamp": "2026-12-16 18:45"
+    },
+    {
+      "id": "log-1797446145157-659",
+      "userId": "usr-student-1",
+      "userName": "Aarav Sharma",
+      "userEmail": "aarav.jee2027@jeeverse.edu",
+      "role": "student",
+      "action": "switch",
+      "device": "macOS · Safari",
+      "timestamp": "2026-12-16 18:35"
+    },
+    {
+      "id": "log-seed-1",
+      "userId": "usr-student-1",
+      "userName": "Aarav Sharma",
+      "userEmail": "aarav.jee2027@jeeverse.edu",
+      "role": "student",
+      "action": "login",
+      "device": "Web Browser",
+      "timestamp": "2026-12-16 09:00"
+    }
+  ],
+  "quizHistory": [
+    {
+      "id": "qz-seed-1",
+      "subject": "Physics",
+      "unitTitle": "Laws of Motion & Friction",
+      "score": 4,
+      "total": 5,
+      "accuracy": 80,
+      "date": "2026-12-12"
+    },
+    {
+      "id": "qz-seed-2",
+      "subject": "Mathematics",
+      "unitTitle": "Differential Calculus & Applications",
+      "score": 4,
+      "total": 5,
+      "accuracy": 80,
+      "date": "2026-12-14"
+    }
+  ],
+  "gameScores": [
+    {
+      "id": "gs-seed-1",
+      "userId": "usr-student-1",
+      "userName": "Aarav Sharma",
+      "gameId": "formula-sprint",
+      "gameTitle": "Formula Sprint Racer",
+      "subject": "Physics",
+      "score": 420,
+      "streak": 5,
+      "accuracy": 88,
+      "createdAt": "2026-12-16"
+    },
+    {
+      "id": "gs-seed-2",
+      "userId": "usr-student-1",
+      "userName": "Aarav Sharma",
+      "gameId": "projectile-lab",
+      "gameTitle": "Vector Trajectory Cannon",
+      "subject": "Physics",
+      "score": 360,
+      "streak": 3,
+      "accuracy": 75,
+      "createdAt": "2026-12-16"
+    }
+  ],
+  "quizRooms": {},
+  "studyPlan": null,
+  "calendarEvents": [
+    {
+      "id": "cal-1",
+      "title": "Rotational Dynamics PYQ Drill (2021-2026)",
+      "subject": "Physics",
+      "date": "2026-12-16",
+      "startTime": "17:00",
+      "durationMinutes": 90,
+      "notes": "Focus on rolling without slipping and angular momentum conservation.",
+      "completed": false
+    },
+    {
+      "id": "cal-2",
+      "title": "Ionic Equilibrium Buffer Numericals",
+      "subject": "Chemistry",
+      "date": "2026-12-17",
+      "startTime": "18:30",
+      "durationMinutes": 60,
+      "notes": "Review Henderson-Hasselbalch approximations and Ksp common-ion traps.",
+      "completed": false
+    },
+    {
+      "id": "cal-3",
+      "title": "Definite Integration Full Timed Set",
+      "subject": "Mathematics",
+      "date": "2026-12-18",
+      "startTime": "09:30",
+      "durationMinutes": 90,
+      "notes": "Practice King property and Leibniz rule integrals under exam timing.",
+      "completed": false
+    }
+  ],
+  "notifications": [
+    {
+      "id": "notif-1",
+      "targetRole": "admin",
+      "title": "Teacher Verification Pending",
+      "message": "Dr. Meera Iyer applied for Chemistry Educator access.",
+      "createdAt": "2026-12-14",
+      "read": false
+    },
+    {
+      "id": "notif-2",
+      "targetRole": "admin",
+      "title": "2 Resources Awaiting Review",
+      "message": "New Chemistry and Mathematics study links are ready in the moderation queue.",
+      "createdAt": "2026-12-15",
+      "read": false
+    },
+    {
+      "id": "notif-3",
+      "targetRole": "student",
+      "title": "Connected Tools Ready",
+      "message": "Use the Study Calendar, YouTube Lectures, Web Research, and AI Tutor from the sidebar.",
+      "createdAt": "2026-12-16",
+      "read": false
+    }
+  ],
+  "auditLogs": [
+    {
+      "id": "aud-1797446719205",
+      "actor": "Harsha Damireddy",
+      "role": "admin",
+      "action": "ROLE_UPDATED",
+      "detail": "Prof. R. Narayanan -> admin",
+      "timestamp": "2026-12-16 18:45"
+    },
+    {
+      "id": "aud-1797446717128",
+      "actor": "Harsha Damireddy",
+      "role": "admin",
+      "action": "ROLE_UPDATED",
+      "detail": "Prof. R. Narayanan -> student",
+      "timestamp": "2026-12-16 18:45"
+    },
+    {
+      "id": "aud-1797446711064",
+      "actor": "Harsha Damireddy",
+      "role": "admin",
+      "action": "TEACHER_REJECTED",
+      "detail": "Dr. Meera Iyer (meera.chem@jeeverse.edu)",
+      "timestamp": "2026-12-16 18:45"
+    },
+    {
+      "id": "aud-1797446700146",
+      "actor": "Harsha Damireddy",
+      "role": "admin",
+      "action": "ACCOUNT_SWITCHED",
+      "detail": "Harsha Damireddy (macOS · Safari)",
+      "timestamp": "2026-12-16 18:45"
+    },
+    {
+      "id": "aud-1797446145157",
+      "actor": "Aarav Sharma",
+      "role": "student",
+      "action": "ACCOUNT_SWITCHED",
+      "detail": "Aarav Sharma (macOS · Safari)",
+      "timestamp": "2026-12-16 18:35"
+    },
+    {
+      "id": "aud-1797445812870",
+      "actor": "Aarav Sharma",
+      "role": "student",
+      "action": "LIVE_QUIZ_CREATED",
+      "detail": "Temp QR Check (Q3G7PX, 1 questions)",
+      "timestamp": "2026-12-16 18:30"
+    },
+    {
+      "id": "aud-1797445781882",
+      "actor": "Aarav Sharma",
+      "role": "student",
+      "action": "LIVE_QUIZ_CREATED",
+      "detail": "Kinematics Live Warmup (Y8VERG, 2 questions)",
+      "timestamp": "2026-12-16 18:29"
+    },
+    {
+      "id": "aud-1",
+      "actor": "Harsha Damireddy",
+      "role": "admin",
+      "action": "SYLLABUS_PUBLISHED",
+      "detail": "Published JEE Main 2027 Paper 1 syllabus catalog.",
+      "timestamp": "2026-12-10 09:15"
+    },
+    {
+      "id": "aud-2",
+      "actor": "Prof. R. Narayanan",
+      "role": "teacher",
+      "action": "RESOURCE_SUBMITTED",
+      "detail": "Submitted MIT OCW 8.01: Rotational Dynamics & Torque",
+      "timestamp": "2026-12-12 14:20"
+    }
+  ]
+}

@@ -2,6 +2,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { INITIAL_RESOURCES, INITIAL_SYLLABUS, INITIAL_USERS } from '../src/data/syllabus.ts';
 import type {
+  AdminStudentStats,
   AppNotification,
   AuditEntry,
   CalendarEvent,
@@ -158,6 +159,39 @@ function createDefaultDb(): BackendDatabase {
 
 let cachedDb: BackendDatabase | null = null;
 
+function mergeSyllabusConcepts(existing: SyllabusUnit[] | undefined, defaults: SyllabusUnit[]): SyllabusUnit[] {
+  if (!existing?.length) return defaults;
+  const defaultUnitMap = new Map(defaults.map((u) => [u.id, u]));
+  return existing.map((unit) => {
+    const defUnit = defaultUnitMap.get(unit.id);
+    if (!defUnit) return unit;
+    const defTopicMap = new Map(defUnit.topics.map((t) => [t.id, t]));
+    return {
+      ...unit,
+      topics: unit.topics.map((topic) => {
+        const defTopic = defTopicMap.get(topic.id);
+        if (!defTopic) return topic;
+        return {
+          ...topic,
+          subConcepts:
+            topic.subConcepts && topic.subConcepts.length > 0
+              ? topic.subConcepts
+              : defTopic.subConcepts,
+        };
+      }),
+    };
+  });
+}
+
+function mergeVerifiedInitialResources(existing: LearningResource[] | undefined): LearningResource[] {
+  const defaultMap = new Map(INITIAL_RESOURCES.map((r) => [r.id, r]));
+  const current = existing?.length ? existing : [];
+  const customOrUpdated = current
+    .filter((r) => !defaultMap.has(r.id))
+    .map((r) => r);
+  return [...INITIAL_RESOURCES, ...customOrUpdated];
+}
+
 export function readDb(): BackendDatabase {
   if (cachedDb) return cachedDb;
   try {
@@ -165,9 +199,7 @@ export function readDb(): BackendDatabase {
       const raw = fs.readFileSync(DB_FILE, 'utf-8');
       const parsed = JSON.parse(raw) as Partial<BackendDatabase>;
       const defaults = createDefaultDb();
-      const mergedResources = parsed.resources?.length ? parsed.resources : defaults.resources;
-      const hasRes0 = mergedResources.some((r) => r.id === 'res-0');
-      const finalResources = hasRes0 ? mergedResources : [defaults.resources[0], ...mergedResources];
+      const finalResources = mergeVerifiedInitialResources(parsed.resources);
       const rawUsers = parsed.users?.length ? parsed.users : defaults.users;
       const existingCreds = parsed.credentialsByUser ?? {};
       // Remove legacy passwordless demo accounts unless they now have credentials
@@ -200,7 +232,7 @@ export function readDb(): BackendDatabase {
         users: finalUsers,
         adminPasswordHash: parsed.adminPasswordHash,
         credentialsByUser: existingCreds,
-        syllabus: parsed.syllabus?.length ? parsed.syllabus : defaults.syllabus,
+        syllabus: mergeSyllabusConcepts(parsed.syllabus, defaults.syllabus),
         resources: finalResources,
         calendarEvents: parsed.calendarEvents ?? defaults.calendarEvents,
         masteryMap: {},
@@ -240,6 +272,59 @@ export function sanitizeUserForClient(db: BackendDatabase, user: UserAccount): U
     ...user,
     hasTeacherAccessPass: Boolean(db.credentialsByUser?.[user.id]?.teacherAccessHash),
   };
+}
+
+export function toPublicFacultyAccount(user: UserAccount): UserAccount {
+  const tp = user.teacherProfile;
+  return {
+    id: user.id,
+    name: user.name,
+    email: '',
+    role: 'teacher',
+    teacherStatus: user.teacherStatus,
+    createdAt: user.createdAt,
+    teacherProfile: tp
+      ? {
+          primarySubject: tp.primarySubject,
+          additionalSubjects: tp.additionalSubjects,
+          joiningYear: tp.joiningYear,
+          experienceYears: tp.experienceYears,
+          highestQualification: tp.highestQualification,
+          university: tp.university,
+          currentInstitution: tp.currentInstitution,
+          designation: tp.designation,
+          specializations: tp.specializations,
+          certifications: tp.certifications,
+          resumeSummary: tp.resumeSummary,
+          portfolioUrl: tp.portfolioUrl,
+          credentialsVerified: tp.credentialsVerified,
+          verifiedBy: tp.verifiedBy,
+          verifiedAt: tp.verifiedAt,
+        }
+      : undefined,
+  };
+}
+
+export function getAdminStudentStats(db: BackendDatabase): Record<string, AdminStudentStats> {
+  const stats: Record<string, AdminStudentStats> = {};
+  for (const u of db.users) {
+    if (u.role !== 'student') continue;
+    const progress = db.progressByUser[u.id] || {};
+    const statuses = Object.values(progress);
+    const quizzes = db.quizHistoryByUser[u.id] || [];
+    const soloCount = db.soloGameScores.filter((s) => s.userId === u.id).length;
+    const onlineCount = db.gameScores.filter((s) => s.userId === u.id).length;
+    stats[u.id] = {
+      masteredCount: statuses.filter((s) => s === 'mastered').length,
+      completedCount: statuses.filter((s) => s === 'completed').length,
+      inProgressCount: statuses.filter((s) => s === 'in_progress').length,
+      quizCount: quizzes.length,
+      soloScoreCount: soloCount,
+      onlineScoreCount: onlineCount,
+      recentQuizzes: quizzes.slice(0, 5),
+    };
+  }
+  return stats;
 }
 
 export function getUserProgress(db: BackendDatabase, userId: string): Record<string, TopicMastery> {

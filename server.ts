@@ -13,11 +13,13 @@ import {
   appendLoginRecord,
   BackendDatabase,
   createDefaultWelcomeChat,
+  getAdminStudentStats,
   getUserChatHistory,
   getUserProgress,
   getUserQuizHistory,
   readDb,
   sanitizeUserForClient,
+  toPublicFacultyAccount,
   writeDb,
 } from './server/db.ts';
 import type {
@@ -151,11 +153,33 @@ function isSafeResumeDataUrl(raw?: string): boolean {
   return ALLOWED_RESUME_MIME_PREFIXES.some((prefix) => raw.startsWith(prefix));
 }
 
+function scopeQuizRoomForUser(
+  room: LiveQuizRoom,
+  viewer: { id: string; role: UserRole }
+): LiveQuizRoom {
+  if (viewer.role !== 'student') return room;
+  const ownParticipant = room.participants[viewer.id];
+  return {
+    ...room,
+    participants: ownParticipant ? { [viewer.id]: ownParticipant } : {},
+  };
+}
+
 function buildClientState(db: BackendDatabase, authUser: UserAccount) {
+  const approvedPublicFaculty = db.users
+    .filter(
+      (u) =>
+        u.role === 'teacher' &&
+        u.teacherStatus === 'approved' &&
+        u.id !== authUser.id
+    )
+    .map((u) => toPublicFacultyAccount(u));
+
   const sanitizedUsers =
     authUser.role === 'admin'
       ? db.users.map((u) => sanitizeUserForClient(db, u))
-      : [sanitizeUserForClient(db, authUser)];
+      : [sanitizeUserForClient(db, authUser), ...approvedPublicFaculty];
+
   const scopedLogins =
     authUser.role === 'admin'
       ? db.loginHistory
@@ -164,6 +188,21 @@ function buildClientState(db: BackendDatabase, authUser: UserAccount) {
     authUser.role === 'admin'
       ? db.resources
       : db.resources.filter((r) => r.status === 'approved' || r.submittedById === authUser.id);
+
+  const scopedGameScores =
+    authUser.role === 'student'
+      ? db.gameScores.filter((s) => s.userId === authUser.id)
+      : db.gameScores;
+
+  const scopedQuizRooms: Record<string, LiveQuizRoom> =
+    authUser.role === 'student'
+      ? Object.fromEntries(
+          Object.entries(db.quizRooms).map(([code, room]) => [
+            code,
+            scopeQuizRoomForUser(room, authUser),
+          ])
+        )
+      : db.quizRooms;
 
   return {
     authenticated: true,
@@ -174,9 +213,9 @@ function buildClientState(db: BackendDatabase, authUser: UserAccount) {
     resources: scopedResources,
     masteryMap: getUserProgress(db, authUser.id),
     quizHistory: getUserQuizHistory(db, authUser.id),
-    gameScores: db.gameScores,
+    gameScores: scopedGameScores,
     soloGameScores: db.soloGameScores.filter((s) => s.userId === authUser.id),
-    quizRooms: db.quizRooms,
+    quizRooms: scopedQuizRooms,
     studyPlan: db.studyPlan,
     calendarEvents: db.calendarEvents,
     tutorMessages: getUserChatHistory(db, authUser.id),
@@ -185,6 +224,7 @@ function buildClientState(db: BackendDatabase, authUser: UserAccount) {
       (n) => n.targetRole === 'all' || n.targetRole === authUser.role
     ),
     auditLogs: authUser.role === 'admin' ? db.auditLogs : [],
+    studentStats: authUser.role === 'admin' ? getAdminStudentStats(db) : {},
   };
 }
 
@@ -656,7 +696,7 @@ async function startServer() {
         resources: db.resources.filter((r) => r.status === 'approved'),
         masteryMap: {},
         quizHistory: [],
-        gameScores: db.gameScores,
+        gameScores: [],
         soloGameScores: [],
         quizRooms: {},
         studyPlan: null,
@@ -665,6 +705,7 @@ async function startServer() {
         loginHistory: [],
         notifications: [],
         auditLogs: [],
+        studentStats: {},
       });
       return;
     }
@@ -1636,14 +1677,19 @@ async function startServer() {
     return active.sort((a, b) => b.score - a.score);
   };
 
-  const broadcastChannel = (channel: string, event: Record<string, unknown>) => {
-    const payload = JSON.stringify(event);
+  const broadcastChannel = (
+    channel: string,
+    makeEvent: (peer: WsPeerMeta) => Record<string, unknown>
+  ) => {
     for (const peer of wsPeers.values()) {
       if (peer.channel === channel && peer.socket.readyState === WebSocket.OPEN) {
-        peer.socket.send(payload);
+        peer.socket.send(JSON.stringify(makeEvent(peer)));
       }
     }
   };
+
+  const scopePlayersForPeer = (players: LiveArcadePlayer[], peer: WsPeerMeta): LiveArcadePlayer[] =>
+    peer.role === 'student' ? players.filter((p) => p.userId === peer.userId) : players;
 
   const generateRoomCode = (existing: Record<string, LiveQuizRoom>): string => {
     const chars = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
@@ -1686,11 +1732,12 @@ async function startServer() {
           const nextChannel = (msg.roomCode || msg.channel || 'LOBBY').toUpperCase();
           if (meta.channel && meta.userId && meta.channel !== nextChannel) {
             channelPlayers.get(meta.channel)?.delete(meta.userId);
-            broadcastChannel(meta.channel, {
+            const prevPlayers = getOnlinePlayersForChannel(meta.channel);
+            broadcastChannel(meta.channel, (peer) => ({
               type: 'channel:presence',
               channel: meta.channel,
-              players: getOnlinePlayersForChannel(meta.channel),
-            });
+              players: scopePlayersForPeer(prevPlayers, peer),
+            }));
           }
 
           meta.channel = nextChannel;
@@ -1714,21 +1761,27 @@ async function startServer() {
 
           const db = readDb();
           const room = nextChannel !== 'LOBBY' ? db.quizRooms[nextChannel] : undefined;
+          const allPlayers = getOnlinePlayersForChannel(nextChannel);
+          const scopedScores =
+            meta.role === 'student'
+              ? db.gameScores.filter((s) => s.userId === meta.userId).slice(0, 30)
+              : db.gameScores.slice(0, 30);
+
           socket.send(
             JSON.stringify({
               type: 'channel:state',
               channel: nextChannel,
-              players: getOnlinePlayersForChannel(nextChannel),
-              room: room || null,
-              gameScores: db.gameScores.slice(0, 30),
+              players: scopePlayersForPeer(allPlayers, meta),
+              room: room ? scopeQuizRoomForUser(room, { id: meta.userId, role: meta.role }) : null,
+              gameScores: scopedScores,
             })
           );
 
-          broadcastChannel(nextChannel, {
+          broadcastChannel(nextChannel, (peer) => ({
             type: 'channel:presence',
             channel: nextChannel,
-            players: getOnlinePlayersForChannel(nextChannel),
-          });
+            players: scopePlayersForPeer(allPlayers, peer),
+          }));
           return;
         }
 
@@ -1764,15 +1817,19 @@ async function startServer() {
                 lastActive: new Date().toTimeString().slice(0, 5),
               };
               writeDb({ ...db, quizRooms: { ...db.quizRooms, [channel]: room } });
-              broadcastChannel(channel, { type: 'room:updated', room });
+              broadcastChannel(channel, (peer) => ({
+                type: 'room:updated',
+                room: scopeQuizRoomForUser(room, { id: peer.userId, role: peer.role }),
+              }));
             }
           }
 
-          broadcastChannel(channel, {
+          const allPlayers = getOnlinePlayersForChannel(channel);
+          broadcastChannel(channel, (peer) => ({
             type: 'channel:presence',
             channel,
-            players: getOnlinePlayersForChannel(channel),
-          });
+            players: scopePlayersForPeer(allPlayers, peer),
+          }));
         }
       } catch {
         // ignore malformed ws message
@@ -1784,21 +1841,26 @@ async function startServer() {
       wsPeers.delete(socket);
       if (meta?.channel && meta.userId) {
         channelPlayers.get(meta.channel)?.delete(meta.userId);
-        broadcastChannel(meta.channel, {
+        const remainingPlayers = getOnlinePlayersForChannel(meta.channel);
+        broadcastChannel(meta.channel, (peer) => ({
           type: 'channel:presence',
           channel: meta.channel,
-          players: getOnlinePlayersForChannel(meta.channel),
-        });
+          players: scopePlayersForPeer(remainingPlayers, peer),
+        }));
       }
     });
   });
 
   app.get('/api/games/scores', (req: Request, res: Response) => {
     const db = readDb();
-    const authUser = getAuthenticatedUser(req, db);
+    const authUser = requireAuth(req, res, db);
+    if (!authUser) return;
     res.json({
-      gameScores: db.gameScores,
-      soloGameScores: authUser ? db.soloGameScores.filter((s) => s.userId === authUser.id) : [],
+      gameScores:
+        authUser.role === 'student'
+          ? db.gameScores.filter((s) => s.userId === authUser.id)
+          : db.gameScores,
+      soloGameScores: db.soloGameScores.filter((s) => s.userId === authUser.id),
     });
   });
 
@@ -1837,7 +1899,10 @@ async function startServer() {
       });
       res.json({
         record,
-        gameScores: updated.gameScores,
+        gameScores:
+          authUser.role === 'student'
+            ? updated.gameScores.filter((s) => s.userId === authUser.id)
+            : updated.gameScores,
         soloGameScores: updated.soloGameScores.filter((s) => s.userId === authUser.id),
       });
       return;
@@ -1857,7 +1922,10 @@ async function startServer() {
           lastActive: new Date().toTimeString().slice(0, 5),
         };
         nextRooms[normalizedCode] = room;
-        broadcastChannel(normalizedCode, { type: 'room:updated', room });
+        broadcastChannel(normalizedCode, (peer) => ({
+          type: 'room:updated',
+          room: scopeQuizRoomForUser(room, { id: peer.userId, role: peer.role }),
+        }));
       }
     }
 
@@ -1868,13 +1936,28 @@ async function startServer() {
       quizRooms: nextRooms,
     });
 
-    broadcastChannel('LOBBY', { type: 'game:score_saved', gameScores: updated.gameScores });
+    broadcastChannel('LOBBY', (peer) => ({
+      type: 'game:score_saved',
+      gameScores:
+        peer.role === 'student'
+          ? updated.gameScores.filter((s) => s.userId === peer.userId)
+          : updated.gameScores,
+    }));
     if (normalizedCode) {
-      broadcastChannel(normalizedCode, { type: 'game:score_saved', gameScores: updated.gameScores });
+      broadcastChannel(normalizedCode, (peer) => ({
+        type: 'game:score_saved',
+        gameScores:
+          peer.role === 'student'
+            ? updated.gameScores.filter((s) => s.userId === peer.userId)
+            : updated.gameScores,
+      }));
     }
     res.json({
       record,
-      gameScores: updated.gameScores,
+      gameScores:
+        authUser.role === 'student'
+          ? updated.gameScores.filter((s) => s.userId === authUser.id)
+          : updated.gameScores,
       soloGameScores: updated.soloGameScores.filter((s) => s.userId === authUser.id),
     });
   });
@@ -1883,9 +1966,9 @@ async function startServer() {
     const db = readDb();
     const authUser = requireAuth(req, res, db);
     if (!authUser) return;
-    const rooms = Object.values(db.quizRooms).sort((a, b) =>
-      b.createdAt.localeCompare(a.createdAt)
-    );
+    const rooms = Object.values(db.quizRooms)
+      .map((room) => scopeQuizRoomForUser(room, authUser))
+      .sort((a, b) => b.createdAt.localeCompare(a.createdAt));
     res.json({ rooms });
   });
 
@@ -2063,7 +2146,7 @@ async function startServer() {
       margin: 2,
       color: { dark: '#0f172a', light: '#ffffff' },
     });
-    res.json({ room, joinUrl, qrDataUrl });
+    res.json({ room: scopeQuizRoomForUser(room, authUser), joinUrl, qrDataUrl });
   });
 
   app.patch('/api/quiz-rooms/:code/status', (req: Request, res: Response) => {
@@ -2089,7 +2172,10 @@ async function startServer() {
       ...db,
       quizRooms: { ...db.quizRooms, [code]: nextRoom },
     });
-    broadcastChannel(code, { type: 'room:updated', room: nextRoom });
+    broadcastChannel(code, (peer) => ({
+      type: 'room:updated',
+      room: scopeQuizRoomForUser(nextRoom, { id: peer.userId, role: peer.role }),
+    }));
     res.json({ room: nextRoom });
   });
 
@@ -2137,8 +2223,11 @@ async function startServer() {
       ...db,
       quizRooms: { ...db.quizRooms, [code]: nextRoom },
     });
-    broadcastChannel(code, { type: 'room:updated', room: nextRoom });
-    res.json({ room: nextRoom, participant });
+    broadcastChannel(code, (peer) => ({
+      type: 'room:updated',
+      room: scopeQuizRoomForUser(nextRoom, { id: peer.userId, role: peer.role }),
+    }));
+    res.json({ room: scopeQuizRoomForUser(nextRoom, authUser), participant });
   });
 
   app.post('/api/quiz-rooms/:code/answer', (req: Request, res: Response) => {
@@ -2196,8 +2285,11 @@ async function startServer() {
       ...db,
       quizRooms: { ...db.quizRooms, [code]: nextRoom },
     });
-    broadcastChannel(code, { type: 'room:updated', room: nextRoom });
-    res.json({ room: nextRoom, isCorrect, participant: nextParticipant });
+    broadcastChannel(code, (peer) => ({
+      type: 'room:updated',
+      room: scopeQuizRoomForUser(nextRoom, { id: peer.userId, role: peer.role }),
+    }));
+    res.json({ room: scopeQuizRoomForUser(nextRoom, authUser), isCorrect, participant: nextParticipant });
   });
 
   // =========================================================
@@ -2419,6 +2511,59 @@ async function startServer() {
     }
   });
 
+  const TRUSTED_ACADEMIC_DOMAINS = [
+    'nta.ac.in',
+    'jeemain.nta.nic.in',
+    'ncert.nic.in',
+    'epathshala.nic.in',
+    'nptel.ac.in',
+    'swayam.gov.in',
+    'mit.edu',
+    'ocw.mit.edu',
+    'openstax.org',
+    'khanacademy.org',
+    'libretexts.org',
+    'chem.libretexts.org',
+    'math.libretexts.org',
+    'phys.libretexts.org',
+    'phet.colorado.edu',
+    'tutorial.math.lamar.edu',
+    'geogebra.org',
+    'desmos.com',
+    'brilliant.org',
+    'wikipedia.org',
+    'britannica.com',
+    'iitk.ac.in',
+    'iitb.ac.in',
+    'iitd.ac.in',
+    'iitm.ac.in',
+    'iisc.ac.in',
+  ];
+
+  const enrichGroundedSource = (rawUrl: string, rawTitle?: string): GroundedSource | null => {
+    try {
+      const parsed = new URL(rawUrl.trim());
+      if (parsed.protocol !== 'http:' && parsed.protocol !== 'https:') return null;
+      const domain = parsed.hostname.replace(/^www\./, '').toLowerCase();
+      if (!domain || domain.includes('localhost')) return null;
+      const trusted = TRUSTED_ACADEMIC_DOMAINS.some(
+        (d) => domain === d || domain.endsWith(`.${d}`)
+      );
+      const cleanTitle =
+        rawTitle && rawTitle.trim() && !rawTitle.startsWith('http')
+          ? rawTitle.trim()
+          : `${domain} — Educational Reference`;
+      return {
+        url: parsed.toString(),
+        title: cleanTitle,
+        domain,
+        trusted,
+      };
+    } catch {
+      return null;
+    }
+  };
+
   app.post('/api/google/search', async (req: Request, res: Response) => {
     try {
       const { query, referenceUrl } = req.body as { query?: string; referenceUrl?: string };
@@ -2432,12 +2577,17 @@ async function startServer() {
       ];
       let prompt = query.trim();
       if (referenceUrl?.trim()) {
+        if (!isSafeHttpUrl(referenceUrl)) {
+          res.status(400).json({ error: 'Reference URL must start with http:// or https://.' });
+          return;
+        }
         tools.push({ type: 'url_context' });
         prompt = `${prompt}\n\nAlso reference this URL if helpful: ${referenceUrl.trim()}`;
       }
 
       const sysInstruction = [
-        'You are an academic research assistant for JEE Main 2027 aspirants. Answer using verified, up-to-date web information (NTA bulletins, NCERT references, PYQ analysis) with crisp formatting.',
+        'You are an academic research assistant for JEE Main 2027 aspirants.',
+        'Prioritize official, trusted academic sources such as NTA (jeemain.nta.nic.in / nta.ac.in), NCERT (ncert.nic.in), NPTEL (nptel.ac.in), MIT OpenCourseWare (ocw.mit.edu), OpenStax (openstax.org), LibreTexts (chem.libretexts.org), PhET (phet.colorado.edu), Khan Academy (khanacademy.org), and Paul\'s Online Math Notes (tutorial.math.lamar.edu).',
         MATH_STYLE_INSTRUCTION,
       ].join('\n');
 
@@ -2453,8 +2603,6 @@ async function startServer() {
         });
       } catch (err) {
         if (!isQuotaOrRateError(err)) throw err;
-        // Google Search grounding tool can hit its own daily quota on free tier;
-        // fall back to direct academic reasoning so the student still receives an answer.
         usedSearchFallback = true;
         interaction = await createTextInteractionWithFallback(
           {
@@ -2473,10 +2621,8 @@ async function startServer() {
             if (block.type === 'text') {
               for (const ann of block.annotations ?? []) {
                 if (ann.type === 'url_citation' && ann.url && !sourceMap.has(ann.url)) {
-                  sourceMap.set(ann.url, {
-                    url: ann.url,
-                    title: ann.title || ann.url,
-                  });
+                  const enriched = enrichGroundedSource(ann.url, ann.title);
+                  if (enriched) sourceMap.set(enriched.url, enriched);
                 }
               }
             }
@@ -2484,9 +2630,13 @@ async function startServer() {
         }
       }
 
+      const sortedSources = Array.from(sourceMap.values()).sort(
+        (a, b) => Number(Boolean(b.trusted)) - Number(Boolean(a.trusted))
+      );
+
       res.json({
         answer: interaction.output_text || '',
-        sources: Array.from(sourceMap.values()),
+        sources: sortedSources,
         note: usedSearchFallback
           ? 'Live web citations temporarily reached the daily search limit; showing direct academic summary.'
           : undefined,
